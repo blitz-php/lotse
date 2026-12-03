@@ -1,32 +1,88 @@
 ---
 name: blitzphp-htmx
-description: Build server-rendered interactive UIs in BlitzPHP using dimtrovich/blitzphp-htmx (Htmx middleware, Controller trait, hxLocation, hxFlash, hx-swap-oob partials).
+description: Server-rendered reactive UIs in BlitzPHP via dimtrovich/blitzphp-htmx — Htmx middleware ($isHTMXRequest, $isHTMXBoosted), Controller trait (hxFlash, hxLocation, hxTriggerClientEvent, hxRedirect, backHTMX), boosted navigation, modals, and hx-swap-oob partial updates. Activates on mentions of "HTMX", "isHtmx", "hxFlash", "hxLocation", "hx-swap-oob", "$isHTMXRequest", or "blitzphp-htmx".
+version: 2.0.0
 ---
 
-# BlitzPHP + HTMX (`dimtrovich/blitzphp-htmx`)
+# BlitzPHP + HTMX (`dimtrovich/blitzphp-htmx`) — Reference
 
-## Middleware & Controller Setup
-- Register `Dimtrovich\BlitzPHP\Htmx\Middlewares\Htmx` in `app/Config/middlewares.php` (e.g. inside the `web` or `admin` group alongside `ShareErrorsFromSession`).
-  - It shares `$isHTMXRequest` and `$isHTMXBoosted` with all views and attaches `htmx`, `htmx-boosted`, `htmx-trigger` attributes to the request.
-- Use `Dimtrovich\BlitzPHP\Htmx\Traits\Controller` in your base web/admin controller.
+`dimtrovich/blitzphp-htmx` turns BlitzPHP's `NativeAdapter` views into a reactive, SPA-like interface without a heavy JS framework by wrapping BlitzPHP's `Request`, `Response`, and `Redirection` classes cleanly.
 
-## Controller Helpers
-- Inspection: `$this->isHtmx()`, `$this->isBoosted()`, `$this->hxTarget()`, `$this->hxTrigger()`, `$this->hxTriggerName()`.
-- Response & Navigation:
-  - `$this->hxFlash('Saved successfully', 'success')` (sets custom `BHX-Flash` JSON header)
-  - `$this->hxLocation(path: route('admin.users'), event: 'listChanged', target: '#hx-page-container', select: '#hx-page-container > *')`
-  - `$this->hxTriggerClientEvent('listChanged')->hxFlash('Deleted', 'success')->withStatus(204)`
-  - `$this->hxRedirect($url)`, `$this->hxRefresh()`, `$this->hxRetarget('#modal')`, `$this->hxReswap('innerHTML')`
-  - `$this->backHTMX($view, $key, $success)`
+> **Related skills**: `blitzphp-core` for `NativeAdapter` views & middlewares, `blitzphp-vite-vue` for Glide image helpers often paired with SSR sites.
 
-## Layout & Partial Conventions
-- Branch in the main layout (`app/Views/layouts/admin.php`):
-  ```php
-  <?php if ($isHTMXRequest): ?>
-      <?= $this->insert('partials/admin.body') ?>
-  <?php else: ?>
-      <!-- Full HTML shell wrapping #hx-page-container -->
-  <?php endif; ?>
-  ```
-- Use `hx-boost="true" hx-target="#hx-page-container" hx-select="#hx-page-container > *"` for SPA-like navigation.
-- Use `hx-swap-oob="true"` on `#hx-list` and `#hx-pagination` partials to refresh dynamic tables after modal/form mutations.
+## Reference Documents
+
+| Reference | When to read |
+|---|---|
+| `references/layouts-modals-oob.md` | Layout switching (`$isHTMXRequest`), `hx-boost`, `hx-swap-oob` partial refreshes, modals, `hxFlash` client glue |
+
+---
+
+## Core Rules (With Reasons)
+
+1. **Apply `Dimtrovich\BlitzPHP\Htmx\Middlewares\Htmx` to your HTMX route group** (e.g., `admin` or `web` in `app/Config/middlewares.php` alongside `ShareErrorsFromSession`) — injects `$isHTMXRequest` and `$isHTMXBoosted` into every view and tags request attributes.
+2. **Use `Dimtrovich\BlitzPHP\Htmx\Traits\Controller` in your base web/admin controller** — adds `$this->isHtmx()`, `$this->isBoosted()`, `$this->hxFlash()`, `$this->hxLocation()`, `$this->hxTriggerClientEvent()`, `$this->backHTMX()`.
+3. **Branch on `$isHTMXRequest` in your master layout** — return only the inner `#hx-page-container` shell on HTMX requests instead of sending duplicate `<html>/<head>` markup.
+4. **Return HTTP `204` with `hxTriggerClientEvent()` + `hxFlash()` on modal/delete mutations** — lets the client JS close the modal and trigger targeted `hx-get` list refreshes cleanly without reloading the page.
+
+---
+
+## Quick Reference
+
+### Middleware (`app/Config/middlewares.php`)
+```php
+'groups' => [
+    'admin' => [
+        \BlitzPHP\Middlewares\ShareErrorsFromSession::class,
+        \Dimtrovich\BlitzPHP\Htmx\Middlewares\Htmx::class,
+    ],
+],
+```
+
+### Controller Usage
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controllers\Admin;
+
+use BlitzPHP\Controllers\ApplicationController;
+use Dimtrovich\BlitzPHP\Htmx\Traits\Controller as HtmxController;
+use Psr\Http\Message\ResponseInterface;
+
+abstract class BaseAdminController extends ApplicationController
+{
+    use HtmxController;
+}
+```
+
+```php
+// Inspecting HTMX request
+if ($this->isHtmx()) {
+    $target  = $this->hxTarget();
+    $trigger = $this->hxTrigger();
+}
+
+// Redirecting / swapping via HTMX headers
+return $this->hxLocation(
+    path: route('admin.products.index'),
+    event: 'listChanged',
+    target: '#hx-page-container',
+    select: '#hx-page-container > *',
+);
+
+// Silent 204 success for modal save / row delete
+return $this->hxTriggerClientEvent('listChanged')
+    ->hxFlash(__('Product saved successfully.'), 'success')
+    ->withStatus(204);
+```
+
+---
+
+## ❌ Anti-Patterns
+
+- ❌ Returning a full `<html>` document when `$isHTMXRequest` is `true` without `#hx-page-container` selection.
+- ❌ Relying on `$this->request->isHtmx()` without wrapping or using `Traits\Controller` (base `BlitzPHP\Http\Request` relies on `$request->is('htmx')` or `Htmx\Traits\Controller`).
+- ❌ Expecting `hxTriggeringEvent()` to read `HX-Triggering-Event` — `blitzphp-htmx` checks header `'Triggering-Event'`.
+- ❌ Returning `redirect()->back()` on HTMX validation failures when a modal form expects the re-rendered partial with `->withErrors($errors)`.

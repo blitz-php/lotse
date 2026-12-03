@@ -46,35 +46,63 @@ describe('SkillManager', function (): void {
         $cleanup($tempDir);
     });
 
-    it('liste les 8 skills intégrés en anglais et en français', function () use (&$tempDir): void {
+    it('liste les 12 skills intégrés en anglais et en français', function () use (&$tempDir): void {
         $manager = (new Lotse($tempDir))->skillManager();
 
         $en = $manager->listBuiltIn('en');
         $fr = $manager->listBuiltIn('fr');
 
-        expect(count($en))->toBe(8);
-        expect(count($fr))->toBe(8);
-        expect(array_column($en, 'name'))->toContain('blitzphp-core', 'blitzphp-inertia', 'blitzphp-htmx');
+        expect(count($en))->toBe(12);
+        expect(count($fr))->toBe(12);
+        expect(array_column($en, 'name'))->toContain(
+            'blitzphp-core',
+            'blitzphp-advanced',
+            'blitzphp-api',
+            'blitzphp-database',
+            'blitzphp-wolke',
+            'blitzphp-schild',
+            'blitzphp-vollmacht',
+            'blitzphp-jobs-tasks',
+            'blitzphp-inertia',
+            'blitzphp-htmx',
+            'blitzphp-vite-vue',
+            'blitzphp-testing',
+        );
     });
 
-    it('recommande les skills adaptés à la stack et les synchronise vers .agents/skills', function () use (&$tempDir): void {
+    it('recommande les skills adaptés à la stack et synchronise SKILL.md + references/ vers .agents/skills', function () use (&$tempDir): void {
+        mkdir($tempDir . '/modules/Payments', 0777, true);
         file_put_contents($tempDir . '/composer.json', json_encode([
             'require' => [
                 'blitz-php/framework' => '^1.0.14-rc',
                 'blitz-php/inertia'   => '^0.1.3',
                 'blitz-php/schild'    => '^1.8.2-rc',
+                'blitz-php/wolke'     => '^1.2.1-rc',
+                'blitz-php/queue'     => '^1.0',
             ],
         ]));
 
         $lotse       = new Lotse($tempDir);
         $recommended = $lotse->skillManager()->recommendForStack($lotse->roster()->detect());
 
-        expect($recommended)->toContain('blitzphp-core', 'blitzphp-api', 'blitzphp-auth', 'blitzphp-inertia', 'blitzphp-testing');
+        expect($recommended)->toContain(
+            'blitzphp-core',
+            'blitzphp-advanced',
+            'blitzphp-api',
+            'blitzphp-database',
+            'blitzphp-wolke',
+            'blitzphp-schild',
+            'blitzphp-jobs-tasks',
+            'blitzphp-inertia',
+            'blitzphp-testing',
+        );
         expect($recommended)->not->toContain('blitzphp-htmx');
 
         $synced = $lotse->skillManager()->syncTo($tempDir . '/.agents/skills', 'fr', $recommended);
 
         expect(count($synced))->toBe(count($recommended));
         expect(is_file($tempDir . '/.agents/skills/blitzphp-inertia/SKILL.md'))->toBe(true);
+        expect(is_file($tempDir . '/.agents/skills/blitzphp-core/references/gotchas.md'))->toBe(true);
+        expect(is_file($tempDir . '/.agents/skills/blitzphp-schild/references/authenticators-and-middlewares.md'))->toBe(true);
     });
 });

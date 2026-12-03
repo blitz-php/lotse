@@ -6,7 +6,19 @@
 
 1. **Serveur MCP local pur PHP (`php klinge lotse:mcp --no-header`)** : 14 outils d'introspection live via JSON-RPC 2.0 `stdio`.
 2. **Générateur de guidelines intelligentes** : détecte automatiquement votre stack (`standard`, `modular`, `ddd`, `wolke`, `schild`, `vollmacht`, `inertia`, `htmx`, `vite`, `queue`, `tasks`, `parametres`, `http-client`, `socialite`, `glide`, `kahlan`) et injecte les règles exactes entre marqueurs `<blitz-lotse-guidelines>` sans jamais écraser vos propres instructions.
-3. **Agent Skills modulaires (EN & FR)** : 8 skills prêts à l'emploi synchronisés vers vos assistants IA.
+3. **Agent Skills modulaires (EN & FR)** : 12 skills complets (`SKILL.md` détaillés + 22 guides approfondis dans `references/*.md`), inspirés des meilleurs skills CodeIgniter 4 et Laravel mais 100 % fidèles aux APIs BlitzPHP :
+   - `blitzphp-core` *(6 références : routing, controllers-http, middlewares, views-localization, services-klinge, gotchas + comparatif Laravel/CI4)*
+   - `blitzphp-advanced` *(2 références : architecture `modules/` & `domain/`, `Config\Registrar` / `AbstractProvider` / `Publisher`)*
+   - `blitzphp-api` *(3 références : `RestController`, `DataValidation` & `Resource`, CORS/throttling/webhooks HMAC)*
+   - `blitzphp-database` *(2 références : `Database\Model` & Query Builder, `Migration` + `Structure` & `Seeder`)*
+   - `blitzphp-wolke` *(2 références : relations & builders, casts/observers/SoftDeletes)*
+   - `blitzphp-schild` *(2 références : configuration & `auth_identities`, authenticators/middlewares/2FA)*
+   - `blitzphp-vollmacht` *(1 référence : grants OAuth2, scopes, CLI & `Vollmacht::actingAs()`)*
+   - `blitzphp-jobs-tasks` *(2 références : `Queue\Job` + `Tasks\Scheduler`, `Parametres` / `HttpClient` / `Socialite`)*
+   - `blitzphp-inertia` *(1 référence : Vue 3, `dimtrovich/zygot`, pattern hybride Inertia+AJAX)*
+   - `blitzphp-htmx` *(1 référence : layouts `$isHTMXRequest`, modales, `hx-swap-oob`)*
+   - `blitzphp-vite-vue` *(1 référence : Vite HMR/manifest, SPA Vue/TS & `blitzphp-glide`)*
+   - `blitzphp-testing` *(1 référence : Kahlan BDD, PHPStan & `blitz-php/coding-standard`)*
 4. **Multi-agents natif** : supporte **Antigravity**, **GitHub Copilot (VS Code)**, **Claude Code**, **Cursor**, **OpenAI Codex**, **Windsurf** et **JetBrains Junie**.
 
 ## Installation

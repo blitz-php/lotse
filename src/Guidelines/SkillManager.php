@@ -21,6 +21,26 @@ use BlitzPHP\Lotse\Roster\DetectedStack;
  */
 final class SkillManager
 {
+    /**
+     * Liste canonique des 12 skills intégrés à Lotse.
+     *
+     * @var list<string>
+     */
+    public const BUILT_IN_SKILLS = [
+        'blitzphp-core',
+        'blitzphp-advanced',
+        'blitzphp-api',
+        'blitzphp-database',
+        'blitzphp-wolke',
+        'blitzphp-schild',
+        'blitzphp-vollmacht',
+        'blitzphp-jobs-tasks',
+        'blitzphp-inertia',
+        'blitzphp-htmx',
+        'blitzphp-vite-vue',
+        'blitzphp-testing',
+    ];
+
     public function __construct(private readonly Lotse $lotse)
     {
     }
@@ -39,7 +59,10 @@ final class SkillManager
             return [];
         }
 
-        return $this->scanSkillsDirectory($skillsDir, 'lotse');
+        return array_values(array_filter(
+            $this->scanSkillsDirectory($skillsDir, 'lotse'),
+            static fn (array $skill): bool => in_array($skill['name'], self::BUILT_IN_SKILLS, true),
+        ));
     }
 
     /**
@@ -85,12 +108,34 @@ final class SkillManager
     {
         $skills = ['blitzphp-core', 'blitzphp-api'];
 
-        if ($stack->hasAnyPackage(['blitz-php/database', 'blitz-php/wolke'])) {
-            $skills[] = 'blitzphp-database-wolke';
+        if ($stack->architecture !== 'standard') {
+            $skills[] = 'blitzphp-advanced';
         }
 
-        if ($stack->hasAnyPackage(['blitz-php/schild', 'blitz-php/vollmacht', 'blitz-php/parametres'])) {
-            $skills[] = 'blitzphp-auth';
+        if ($stack->hasComposerPackage('blitz-php/database') || $stack->hasComposerPackage('blitz-php/wolke')) {
+            $skills[] = 'blitzphp-database';
+        }
+
+        if ($stack->hasComposerPackage('blitz-php/wolke')) {
+            $skills[] = 'blitzphp-wolke';
+        }
+
+        if ($stack->hasComposerPackage('blitz-php/schild') || $stack->hasComposerPackage('blitz-php/vollmacht')) {
+            $skills[] = 'blitzphp-schild';
+        }
+
+        if ($stack->hasComposerPackage('blitz-php/vollmacht')) {
+            $skills[] = 'blitzphp-vollmacht';
+        }
+
+        if ($stack->hasAnyPackage([
+            'blitz-php/queue',
+            'blitz-php/tasks',
+            'blitz-php/parametres',
+            'blitz-php/http-client',
+            'blitz-php/socialite',
+        ])) {
+            $skills[] = 'blitzphp-jobs-tasks';
         }
 
         if ($stack->hasComposerPackage('blitz-php/inertia')) {
@@ -101,7 +146,7 @@ final class SkillManager
             $skills[] = 'blitzphp-htmx';
         }
 
-        if ($stack->hasAnyPackage(['dimtrovich/blitzphp-vite', 'vue', 'react', 'svelte'])) {
+        if ($stack->hasAnyPackage(['dimtrovich/blitzphp-vite', 'dimtrovich/blitzphp-glide', 'vue', 'react', 'svelte'])) {
             $skills[] = 'blitzphp-vite-vue';
         }
 

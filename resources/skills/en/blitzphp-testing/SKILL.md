@@ -1,37 +1,69 @@
 ---
 name: blitzphp-testing
-description: Write and run BlitzPHP tests and quality checks using Kahlan BDD specs (spec/*.spec.php), PHPStan, and blitz-php/coding-standard.
+description: Testing and static quality checks in BlitzPHP — Kahlan BDD specs (spec/*.spec.php), kahlan-config.php bootstrapping with Boot::console/Boot::test, non-static closures requirement, PHPStan level 4+, and blitz-php/coding-standard (php-cs-fixer). Activates on mentions of "Kahlan", "spec/", "kahlan-config.php", "composer test", "phpstan", or "coding-standard".
+version: 2.0.0
 ---
 
-# BlitzPHP Testing & Quality Assurance
+# BlitzPHP Testing & Quality Assurance — Reference
 
-## Kahlan BDD Specs (`spec/`)
-- Specs reside in `spec/` and end with `.spec.php`.
-- `kahlan-config.php` at project root initializes the BlitzPHP environment:
-  ```php
-  // Boot framework when testing full application components
-  \BlitzPHP\Initializer\Boot::console($paths, $paths_config_file);
-  ```
-- Structure specs cleanly:
-  ```php
-  <?php
+BlitzPHP applications and packages use **Kahlan** (`kahlan/kahlan`) for BDD testing (NOT PHPUnit/Pest by default), paired with **PHPStan** and **`blitz-php/coding-standard`** (`php-cs-fixer`).
 
-  declare(strict_types=1);
+> **Related skills**: `blitzphp-core` for coding conventions, `blitzphp-vollmacht` for `Vollmacht::actingAs()` auth testing.
 
-  use function Kahlan\describe;
-  use function Kahlan\expect;
-  use function Kahlan\it;
+## Reference Documents
 
-  describe('OrderService', function (): void {
-      it('computes totals accurately', function (): void {
-          expect(100 + 20)->toBe(120);
-      });
-  });
-  ```
+| Reference | When to read |
+|---|---|
+| `references/kahlan-and-quality.md` | Full `kahlan-config.php`, `Boot::console/test`, Kahlan matchers/doubles, `.php-cs-fixer.dist.php`, `phpstan.neon.dist` |
 
-## Quality Scripts
-Run these after implementing changes:
-- `composer test` (`kahlan`)
-- `composer analyze` (`phpstan analyse`)
-- `composer cs` (`php-cs-fixer fix --dry-run --diff`) or `composer cs:fix`
-- Always add `declare(strict_types=1);` and explicit return types (`: void`, etc.) to match `BlitzPHP\CodingStandard\Blitz`.
+---
+
+## Core Rules (With Reasons)
+
+1. **NEVER use `static function` for Kahlan `describe()`, `beforeEach()`, `afterEach()`, or `it()` closures** — Kahlan binds `$this` onto every suite/spec closure via `Closure::bind()`; `static` closures fail silently or throw `TypeError`!
+2. **Exclude `spec/` from `php-cs-fixer`'s `static_lambda` rule** (matching `blitz-php/framework`'s `.php-cs-fixer.dist.php` which scans `src/` only) — prevents `composer cs:fix` from breaking Kahlan specs.
+3. **Keep test helpers local to each `.spec.php` file** unless a dedicated `tests/_support` / `spec/support` bootstrap exists.
+4. **Always clean up temporary files/directories in `afterEach()`** and test against isolated temp directories or dedicated testing DB groups.
+5. **Run the full quality pipeline (`composer ci`) after final edits**: `@cs` (`php-cs-fixer --dry-run`), `@analyze` (`phpstan`), and `@test` (`kahlan`).
+
+---
+
+## Kahlan Spec Anatomy (`spec/Services/FeeService.spec.php`)
+
+```php
+<?php
+
+declare(strict_types=1);
+
+use App\Services\FeeService;
+
+use function Kahlan\beforeEach;
+use function Kahlan\describe;
+use function Kahlan\expect;
+use function Kahlan\it;
+
+describe('FeeService', function (): void {
+    $service = null;
+
+    beforeEach(function () use (&$service): void {
+        $service = new FeeService();
+    });
+
+    it('computes percentage fee accurately', function () use (&$service): void {
+        expect($service->calculate(10_000, 0.025))->toBe(250);
+    });
+
+    it('throws on negative amounts', function () use (&$service): void {
+        expect(static fn () => $service->calculate(-100, 0.02))->toThrow(new InvalidArgumentException());
+    });
+});
+```
+
+---
+
+## ❌ Anti-Patterns
+
+- ❌ Writing `describe('Suite', static function (): void { ... })` or `it('...', static function ...)` in Kahlan specs.
+- ❌ Writing PHPUnit `class FooTest extends TestCase` or Pest `test('...', fn () => ...)` when the project uses Kahlan `spec/*.spec.php`.
+- ❌ Skipping `composer analyze` or `composer cs` before finishing a feature.
+- ❌ Leaving ad-hoc `test.php` scripts in the project root instead of writing repeatable specs under `spec/`.
