@@ -56,3 +56,23 @@ BlitzPHP defaults to `BlitzPHP\View\Adapters\NativeAdapter` (`.php` templates in
   service('translator')->setLocale($locale);
   ```
 - Place dictionaries in `app/Translations/<locale>/App.php` (e.g. `app/Translations/fr/App.php` returning key/translation pairs) and translate via `__('key')` or `__('Literal string')`.
+
+---
+
+## Multi-Engine View Adapters & Decorators (`app/Config/view.php`)
+
+- Supported adapters (`active_adapter`): `'native'` (default), `'blade'` (`jenssegers/blade` or `beebmx/blade`), `'twig'` (`twig/twig`), `'smarty'` (`smarty/smarty`), `'latte'` (`latte/latte`), `'plates'` (`league/plates`).
+- View caching & fallback:
+  ```php
+  return View::first(['custom/dashboard', 'dashboard'], $data);
+  return view('reports/summary', $data, ['cache' => 60, 'save_data' => false]);
+  ```
+  (Note: `save_data` defaults to `true`, keeping passed data across subsequent `view()` calls in the same request unless set to `false`.)
+- **View Decorators**: register classes implementing `BlitzPHP\Contracts\View\ViewDecoratorInterface` (`public static function decorate(string $html): string`) under `'decorators'` in `app/Config/view.php` (or via `Config\Registrar::view()`). They execute sequentially before output caching.
+
+## URL Generation Helpers (`url` helper, auto-loaded)
+
+- `url('/about')` / `BlitzPHP\Facades\Url::current()` / `Url::full()` / `Url::previous()`
+- `route('posts.show', [$id])` — URL from named route (`Route::name('posts.show')`)
+- `action([PostsController::class, 'show'], [$id])` — URL from controller action
+

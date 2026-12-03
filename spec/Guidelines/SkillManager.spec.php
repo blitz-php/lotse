@@ -46,14 +46,14 @@ describe('SkillManager', function (): void {
         $cleanup($tempDir);
     });
 
-    it('liste les 12 skills intégrés en anglais et en français', function () use (&$tempDir): void {
+    it('liste les 15 skills intégrés en anglais et en français', function () use (&$tempDir): void {
         $manager = (new Lotse($tempDir))->skillManager();
 
         $en = $manager->listBuiltIn('en');
         $fr = $manager->listBuiltIn('fr');
 
-        expect(count($en))->toBe(12);
-        expect(count($fr))->toBe(12);
+        expect(count($en))->toBe(15);
+        expect(count($fr))->toBe(15);
         expect(array_column($en, 'name'))->toContain(
             'blitzphp-core',
             'blitzphp-advanced',
@@ -63,6 +63,9 @@ describe('SkillManager', function (): void {
             'blitzphp-schild',
             'blitzphp-vollmacht',
             'blitzphp-jobs-tasks',
+            'blitzphp-infrastructure',
+            'blitzphp-security',
+            'blitzphp-utilities',
             'blitzphp-inertia',
             'blitzphp-htmx',
             'blitzphp-vite-vue',
@@ -89,6 +92,9 @@ describe('SkillManager', function (): void {
             'blitzphp-core',
             'blitzphp-advanced',
             'blitzphp-api',
+            'blitzphp-infrastructure',
+            'blitzphp-security',
+            'blitzphp-utilities',
             'blitzphp-database',
             'blitzphp-wolke',
             'blitzphp-schild',
@@ -103,6 +109,10 @@ describe('SkillManager', function (): void {
         expect(count($synced))->toBe(count($recommended));
         expect(is_file($tempDir . '/.agents/skills/blitzphp-inertia/SKILL.md'))->toBe(true);
         expect(is_file($tempDir . '/.agents/skills/blitzphp-core/references/gotchas.md'))->toBe(true);
+        expect(is_file($tempDir . '/.agents/skills/blitzphp-core/references/container-facades-contracts.md'))->toBe(true);
         expect(is_file($tempDir . '/.agents/skills/blitzphp-schild/references/authenticators-and-middlewares.md'))->toBe(true);
+        expect(is_file($tempDir . '/.agents/skills/blitzphp-infrastructure/references/events.md'))->toBe(true);
+        expect(is_file($tempDir . '/.agents/skills/blitzphp-security/references/csrf-cors-headers.md'))->toBe(true);
+        expect(is_file($tempDir . '/.agents/skills/blitzphp-utilities/references/utilities-classes.md'))->toBe(true);
     });
 });

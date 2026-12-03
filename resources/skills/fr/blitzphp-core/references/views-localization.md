@@ -56,3 +56,23 @@ BlitzPHP utilise par défaut `BlitzPHP\View\Adapters\NativeAdapter` (templates `
   service('translator')->setLocale($locale);
   ```
 - Placez vos dictionnaires dans `app/Translations/<locale>/App.php` et traduisez via `__('cle')` ou `__('Texte littéral')`.
+
+---
+
+## Adaptateurs de vues multi-moteurs & Décorateurs (`app/Config/view.php`)
+
+- Adaptateurs supportés (`active_adapter`) : `'native'` (défaut), `'blade'` (`jenssegers/blade` ou `beebmx/blade`), `'twig'` (`twig/twig`), `'smarty'` (`smarty/smarty`), `'latte'` (`latte/latte`), `'plates'` (`league/plates`).
+- Mise en cache & repli de vues :
+  ```php
+  return View::first(['custom/dashboard', 'dashboard'], $data);
+  return view('reports/summary', $data, ['cache' => 60, 'save_data' => false]);
+  ```
+  (Note : `save_data` vaut `true` par défaut et conserve les données entre plusieurs appels `view()` d'une même requête sauf si `false`.)
+- **Décorateurs de vues** : enregistrez des classes implémentant `BlitzPHP\Contracts\View\ViewDecoratorInterface` (`public static function decorate(string $html): string`) sous `'decorators'` dans `app/Config/view.php` (ou via `Config\Registrar::view()`). Exécutés séquentiellement avant mise en cache.
+
+## Helpers de génération d'URL (`url`, auto-chargé)
+
+- `url('/a-propos')` / `BlitzPHP\Facades\Url::current()` / `Url::full()` / `Url::previous()`
+- `route('posts.show', [$id])` — URL d'une route nommée (`Route::name('posts.show')`)
+- `action([PostsController::class, 'show'], [$id])` — URL depuis une action de contrôleur
+

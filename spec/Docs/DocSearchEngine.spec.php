@@ -33,6 +33,22 @@ describe('DocSearchEngine', function (): void {
         $htmxResults = $engine->search('hxFlash hxLocation', 'en', 'frontend', 3);
         expect($htmxResults)->not->toBeEmpty();
         expect($htmxResults[0]['topic'])->toContain('frontend');
+
+        $eventsResults = $engine->search('EventListenerInterface stopPropagation', 'fr', null, 3);
+        expect($eventsResults)->not->toBeEmpty();
+        expect($eventsResults[0]['snippet'])->toContain('EventListenerInterface');
+
+        $mailResults = $engine->search('envoi Mailable make:mail', 'en', null, 3);
+        expect($mailResults)->not->toBeEmpty();
+        expect($mailResults[0]['snippet'])->toContain('envoi');
+
+        $cspResults = $engine->search('cspScriptNonce EncryptCookies', 'fr', null, 3);
+        expect($cspResults)->not->toBeEmpty();
+        expect($cspResults[0]['snippet'])->toContain('EncryptCookies');
+
+        $utilResults = $engine->search('Inflector Formatter', 'en', null, 3);
+        expect($utilResults)->not->toBeEmpty();
+        expect($utilResults[0]['snippet'])->toContain('Inflector');
     });
 
     it('respecte la limite demandée et gère les requêtes vides', function (): void {

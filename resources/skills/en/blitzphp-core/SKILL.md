@@ -8,7 +8,7 @@ version: 2.0.0
 
 BlitzPHP (`^1.0.14-rc`, PHP `^8.2`) is a hybrid PHP framework combining **CodeIgniter 4 internals** (routing engine, `Autoloader`/`Locator`, `Services`, `Config\Registrar`, `Publisher`, `NativeAdapter` views) with **Laravel ergonomics** (`BlitzPHP\Facades\Route`, `DataValidation`, `Utilities\Resources\Resource`, Wolke ORM, Klinge CLI). It is **neither raw Laravel nor raw CodeIgniter 4** — never guess APIs from either framework without checking here.
 
-> **Related skills**: `blitzphp-advanced` for `modules/`/`domain/` & `Registrar`, `blitzphp-api` for `RestController` & `DataValidation`, `blitzphp-database` / `blitzphp-wolke` for persistence, `blitzphp-testing` for Kahlan specs.
+> **Related skills**: `blitzphp-advanced` for `modules/`/`domain/` & `Registrar`, `blitzphp-api` for `RestController` & `DataValidation`, `blitzphp-database` / `blitzphp-wolke` for persistence, `blitzphp-infrastructure` for Events, Storage, Mail, Cache, Session, Logging & Exceptions, `blitzphp-security` for Encryption, Hashing, CSRF/CORS/CSP, `blitzphp-utilities` for `Arr`/`Collection`/`Date`/`Text`/Helpers, `blitzphp-testing` for Kahlan specs.
 
 ## Reference Documents
 
@@ -19,8 +19,10 @@ For deep dives, read the relevant reference on demand from `references/`:
 | `references/routing.md` | `Route::` facade, `app/Routes/{api,web}.php`, groups, subdomains, placeholders, `resource()` |
 | `references/controllers-http.md` | `BaseController`, `ApplicationController`, `ResourcePresenter`, `Request`, `Response`, redirects |
 | `references/middlewares.md` | PSR-15 `MiddlewareInterface`, `BaseMiddleware` (`$fillable`), `app/Config/middlewares.php` |
-| `references/views-localization.md` | `NativeAdapter` (`extend`, `section`, `renderView`), components, escaping, `translator->setLocale()` |
+| `references/views-localization.md` | `NativeAdapter`, Blade/Twig/Smarty/Latte/Plates adapters, decorators, URL helpers, `translator->setLocale()` |
 | `references/services-klinge.md` | `service()`, `container()`, `config()`, path helpers, custom Klinge commands & generators |
+| `references/container-facades-contracts.md` | PHP-DI `AbstractProvider`, `definitions()` vs `register()`, `aliases.php`, 22 Facades, 25 Contracts |
+| `references/deployment-and-apps.md` | `ENVIRONMENT`, multi-app setup, Nginx/Apache, `php klinge optimize` & deployment checklist |
 | `references/gotchas.md` | Critical pitfalls and **BlitzPHP vs Laravel vs CI4** comparison table |
 
 ---

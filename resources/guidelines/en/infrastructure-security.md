@@ -1,0 +1,9 @@
+## Infrastructure, Security & Utilities
+
+- **Events**: Put listeners in `Listeners/` implementing `BlitzPHP\Contracts\Event\EventListenerInterface` (`listen(EventManagerInterface $manager): void`) for auto-discovery; emit via `service('event')->emit(...)` or `BlitzPHP\Facades\Event::emit(...)`.
+- **Storage & Uploads**: Use `BlitzPHP\Facades\Storage` (`app/Config/filesystems.php`, `php klinge storage:link`). Store uploads via `$file->store('folder', 'public')` or `$file->hashName()` + `$file->extension()` — never trust `$file->getClientFilename()` or `clientExtension()`.
+- **Email (`Mail` / `Mailable`)**: Generate with `php klinge make:mail`, send with `service('mail')->envoi(new MyMailable(...))`. In loops, use `Mail::bulk()` or `$mail->clear()` because `to()` appends recipients.
+- **Cache & Session**: `Cache::deleteMatching()` only supports `'file'` and `'redis'`; `Cache::clear()` ignores `'prefix'`. Call `session()->close()` before long requests to avoid locking concurrent AJAX calls.
+- **Logging & Exceptions**: `BlitzPHP\Facades\Log` (Monolog, `app/Config/log.php`), `app/Config/exceptions.php` (register custom `Whoops\Handler\Handler` classes manually in `'handlers'`).
+- **Security**: Use `service('encrypter')` (`OpenSSL`/`Sodium`) for reversible secrets and `service('hashing')` for passwords. When using `'cors'`, always register `Route::options('(:any)', ...)` so preflight routes exist. When enabling `Csp` nonces, include `'script-src' => []` and `'style-src' => []` in `$policy`.
+- **Utilities & Helpers**: Prefer `BlitzPHP\Utilities\Iterable\{Arr,Collection}`, `DateTime\Date`, `String\{Text,Uuid,Inflector}`, `Formatter::type(...)`, and `helper(...)` (`assets`, `date`, `filesystem`, `inflector`, `number`, `path`, `scl`, `url`) instead of Laravel `Illuminate\Support\*`.

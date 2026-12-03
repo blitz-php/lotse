@@ -61,6 +61,7 @@ final class GuidelineComposer
             'validation.md',
             'views-native.md',
             'klinge-cli.md',
+            'infrastructure-security.md',
             'coding-conventions.md',
         ];
 

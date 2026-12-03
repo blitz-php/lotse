@@ -1,0 +1,9 @@
+## Infrastructure, Sécurité & Utilitaires
+
+- **Événements** : placez les écouteurs dans `Listeners/` en implémentant `BlitzPHP\Contracts\Event\EventListenerInterface` (`listen(EventManagerInterface $manager): void`) ; déclenchez via `service('event')->emit(...)` ou `BlitzPHP\Facades\Event::emit(...)`.
+- **Stockage & Uploads** : utilisez `BlitzPHP\Facades\Storage` (`app/Config/filesystems.php`, `php klinge storage:link`). Enregistrez les uploads avec `$file->store('dossier', 'public')` ou `$file->hashName()` + `$file->extension()` — jamais `$file->getClientFilename()` / `clientExtension()`.
+- **Email (`Mail` / `Mailable`)** : générez avec `php klinge make:mail`, envoyez via `service('mail')->envoi(new MonMailable(...))`. En boucle, utilisez `Mail::bulk()` ou `$mail->clear()` car `to()` cumule les destinataires.
+- **Cache & Session** : `Cache::deleteMatching()` ne supporte que `'file'` et `'redis'` ; `Cache::clear()` ignore `'prefix'`. Appelez `session()->close()` avant les traitements longs pour libérer le verrou AJAX.
+- **Logs & Exceptions** : `BlitzPHP\Facades\Log` (Monolog, `app/Config/log.php`), `app/Config/exceptions.php` (les handlers `Whoops\Handler\Handler` doivent être déclarés manuellement dans `'handlers'`).
+- **Sécurité** : `service('encrypter')` pour le chiffrement réversible et `service('hashing')` pour les mots de passe. Avec `'cors'`, déclarez toujours `Route::options('(:any)', ...)`. Avec les nonces `Csp`, incluez `'script-src' => []` et `'style-src' => []` dans `$policy`.
+- **Utilitaires & Helpers** : utilisez `BlitzPHP\Utilities\Iterable\{Arr,Collection}`, `DateTime\Date`, `String\{Text,Uuid,Inflector}`, `Formatter::type(...)` et `helper(...)` (`assets`, `date`, `filesystem`, `inflector`, `number`, `path`, `scl`, `url`) au lieu d'`Illuminate\Support\*`.

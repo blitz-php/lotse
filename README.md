@@ -6,8 +6,8 @@
 
 1. **Serveur MCP local pur PHP (`php klinge lotse:mcp --no-header`)** : 14 outils d'introspection live via JSON-RPC 2.0 `stdio`.
 2. **Générateur de guidelines intelligentes** : détecte automatiquement votre stack (`standard`, `modular`, `ddd`, `wolke`, `schild`, `vollmacht`, `inertia`, `htmx`, `vite`, `queue`, `tasks`, `parametres`, `http-client`, `socialite`, `glide`, `kahlan`) et injecte les règles exactes entre marqueurs `<blitz-lotse-guidelines>` sans jamais écraser vos propres instructions.
-3. **Agent Skills modulaires (EN & FR)** : 12 skills complets (`SKILL.md` détaillés + 22 guides approfondis dans `references/*.md`), inspirés des meilleurs skills CodeIgniter 4 et Laravel mais 100 % fidèles aux APIs BlitzPHP :
-   - `blitzphp-core` *(6 références : routing, controllers-http, middlewares, views-localization, services-klinge, gotchas + comparatif Laravel/CI4)*
+3. **Agent Skills modulaires (EN & FR)** : 15 skills complets (`SKILL.md` détaillés + 33 guides approfondis dans `references/*.md` par langue, couvrant l'intégralité des chapitres `docs/fr/index.json`), inspirés des meilleurs skills CodeIgniter 4 et Laravel et 100 % fidèles aux APIs BlitzPHP :
+   - `blitzphp-core` *(8 références : routing, controllers-http, middlewares, views-localization multi-moteurs, services-klinge, container-facades-contracts, deployment-and-apps, gotchas + comparatif Laravel/CI4)*
    - `blitzphp-advanced` *(2 références : architecture `modules/` & `domain/`, `Config\Registrar` / `AbstractProvider` / `Publisher`)*
    - `blitzphp-api` *(3 références : `RestController`, `DataValidation` & `Resource`, CORS/throttling/webhooks HMAC)*
    - `blitzphp-database` *(2 références : `Database\Model` & Query Builder, `Migration` + `Structure` & `Seeder`)*
@@ -15,6 +15,9 @@
    - `blitzphp-schild` *(2 références : configuration & `auth_identities`, authenticators/middlewares/2FA)*
    - `blitzphp-vollmacht` *(1 référence : grants OAuth2, scopes, CLI & `Vollmacht::actingAs()`)*
    - `blitzphp-jobs-tasks` *(2 références : `Queue\Job` + `Tasks\Scheduler`, `Parametres` / `HttpClient` / `Socialite`)*
+   - `blitzphp-infrastructure` *(5 références : Événements, Stockage `Storage`/Flysystem, Emails `Mail`/`Mailable`, Cache PSR-16 & Session, Journalisation Monolog / Exceptions Whoops / Négociation de contenu)*
+   - `blitzphp-security` *(2 références : Chiffrement `OpenSSL`/`Sodium` & Hashage `Bcrypt`/`Argon2`, CSRF / CORS / `Csp` nonces / `EncryptCookies` / `SecureHeaders` / `ForceHTTPS`)*
+   - `blitzphp-utilities` *(2 références : `Arr`, `Collection`, `Date`, `Text`, `Uuid`, `Inflector`, `Formatter`, `Timer`, et tous les modules `helper()` + constantes)*
    - `blitzphp-inertia` *(1 référence : Vue 3, `dimtrovich/zygot`, pattern hybride Inertia+AJAX)*
    - `blitzphp-htmx` *(1 référence : layouts `$isHTMXRequest`, modales, `hx-swap-oob`)*
    - `blitzphp-vite-vue` *(1 référence : Vite HMR/manifest, SPA Vue/TS & `blitzphp-glide`)*

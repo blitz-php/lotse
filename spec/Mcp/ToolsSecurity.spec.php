@@ -143,6 +143,6 @@ describe('MCP Tools & Security Guards', function (): void {
         expect($docs['total'])->toBeGreaterThan(0);
 
         $skills = json_decode((string) (new ListSkillsTool($lotse))->execute([])->text, true);
-        expect(count($skills['built_in']))->toBe(12);
+        expect(count($skills['built_in']))->toBe(15);
     });
 });

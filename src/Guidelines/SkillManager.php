@@ -22,7 +22,7 @@ use BlitzPHP\Lotse\Roster\DetectedStack;
 final class SkillManager
 {
     /**
-     * Liste canonique des 12 skills intégrés à Lotse.
+     * Liste canonique des 15 skills intégrés à Lotse.
      *
      * @var list<string>
      */
@@ -35,6 +35,9 @@ final class SkillManager
         'blitzphp-schild',
         'blitzphp-vollmacht',
         'blitzphp-jobs-tasks',
+        'blitzphp-infrastructure',
+        'blitzphp-security',
+        'blitzphp-utilities',
         'blitzphp-inertia',
         'blitzphp-htmx',
         'blitzphp-vite-vue',
@@ -106,7 +109,13 @@ final class SkillManager
      */
     public function recommendForStack(DetectedStack $stack): array
     {
-        $skills = ['blitzphp-core', 'blitzphp-api'];
+        $skills = [
+            'blitzphp-core',
+            'blitzphp-api',
+            'blitzphp-infrastructure',
+            'blitzphp-security',
+            'blitzphp-utilities',
+        ];
 
         if ($stack->architecture !== 'standard') {
             $skills[] = 'blitzphp-advanced';
