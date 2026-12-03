@@ -1,0 +1,51 @@
+# BlitzPHP Lotse (`blitz-php/lotse`)
+
+> **Lotse** (*pilote / guide* en allemand) est l'assistant de développement agentique officiel pour **BlitzPHP** (`^1.0.14-rc`, PHP `^8.2`), conçu sur le modèle de Laravel Boost : léger, sans dépendance lourde, bilingue (`en` / `fr`) et natif BlitzPHP.
+
+## Fonctionnalités
+
+1. **Serveur MCP local pur PHP (`php klinge lotse:mcp --no-header`)** : 14 outils d'introspection live via JSON-RPC 2.0 `stdio`.
+2. **Générateur de guidelines intelligentes** : détecte automatiquement votre stack (`standard`, `modular`, `ddd`, `wolke`, `schild`, `vollmacht`, `inertia`, `htmx`, `vite`, `queue`, `tasks`, `parametres`, `http-client`, `socialite`, `glide`, `kahlan`) et injecte les règles exactes entre marqueurs `<blitz-lotse-guidelines>` sans jamais écraser vos propres instructions.
+3. **Agent Skills modulaires (EN & FR)** : 8 skills prêts à l'emploi synchronisés vers vos assistants IA.
+4. **Multi-agents natif** : supporte **Antigravity**, **GitHub Copilot (VS Code)**, **Claude Code**, **Cursor**, **OpenAI Codex**, **Windsurf** et **JetBrains Junie**.
+
+## Installation
+
+```bash
+composer require blitz-php/lotse --dev
+php klinge lotse:install
+```
+
+Options disponibles :
+
+```bash
+php klinge lotse:install --lang=fr --agents=antigravity,copilot,claude,cursor,codex
+php klinge lotse:update
+php klinge lotse:skills list
+php klinge lotse:skills sync --all
+```
+
+Astuce : ajoutez `"@php klinge lotse:update --no-header"` dans `scripts.post-update-cmd` de votre `composer.json`.
+
+## Outils MCP inclus (14)
+
+- `application-info` — Versions PHP/BlitzPHP, architecture (`standard`/`modular`/`ddd`), packages, modèles & entités.
+- `list-routes` — Routes enregistrées, méthodes, noms, handlers et middlewares.
+- `database-connections` — Connexions configurées (sans exposer les mots de passe).
+- `database-schema` — Tables, colonnes, index, clés étrangères et comptages optionnels.
+- `database-query` — Requêtes SQL **strictement en lecture seule** (`SELECT`, `SHOW`, `DESCRIBE`, `EXPLAIN`, `PRAGMA`).
+- `list-migrations` — Migrations exécutées vs en attente (lecture seule).
+- `list-klinge-commands` — Commandes Klinge disponibles avec arguments et options.
+- `get-config` — Lecture de configuration avec masquage automatique des secrets (`***REDACTED***`).
+- `list-env-vars` — Liste uniquement les **noms** des variables de `.env` / `.env.example` (jamais les valeurs).
+- `read-logs` — Lecture des logs Monolog (`storage/logs/`) et extraction de la dernière erreur (`last_error_only`).
+- `get-absolute-url` — Résolution d'URL absolue depuis un chemin ou une route nommée.
+- `search-docs` — Recherche pondérée dans la documentation Markdown embarquée (`en`/`fr`) avec complément API distante optionnel (`LOTSE_DOCS_API_URL`).
+- `list-skills` — Liste des skills intégrés et locaux.
+- `tinker` — Exécution PHP locale rapide (désactivée par défaut et strictement bloquée en `production`).
+
+## Personnalisation
+
+- Ajoutez vos propres fichiers `.md` dans `.ai/guidelines/` pour qu'ils soient inclus automatiquement lors de `lotse:install` / `lotse:update`.
+- Ajoutez vos propres skills dans `.ai/skills/<nom>/SKILL.md`.
+- Publiez la configuration avec `php klinge lotse:install --publish-config` (`app/Config/lotse.php`).

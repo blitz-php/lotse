@@ -1,0 +1,80 @@
+{
+    "name": "blitz-php/lotse",
+    "description": "Boîte à outils de développement agentique (serveur MCP, guidelines & skills IA) pour BlitzPHP",
+    "license": "MIT",
+    "type": "library",
+    "keywords": [
+        "BlitzPHP",
+        "ai",
+        "agent",
+        "mcp",
+        "guidelines",
+        "skills",
+        "boost",
+        "lotse",
+        "copilot",
+        "claude",
+        "cursor",
+        "antigravity"
+    ],
+    "authors": [
+        {
+            "name": "Dimitri Sitchet Tomkeu",
+            "email": "devcode.dst@gmail.com"
+        }
+    ],
+    "homepage": "https://github.com/blitz-php/lotse",
+    "support": {
+        "forum": "https://github.com/blitz-php/lotse/discussions",
+        "source": "https://github.com/blitz-php/lotse",
+        "issues": "https://github.com/blitz-php/lotse/issues",
+        "docs": "https://github.com/blitz-php/lotse"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "require": {
+        "php": "^8.2",
+        "ext-json": "*",
+        "blitz-php/framework": "^1.0.14-rc"
+    },
+    "require-dev": {
+        "blitz-php/coding-standard": "^1.6",
+        "kahlan/kahlan": "^5.2",
+        "phpstan/phpstan": "^2.1"
+    },
+    "suggest": {
+        "blitz-php/database": "Requis pour les outils MCP d'introspection de base de données et de migrations.",
+        "blitz-php/wolke": "Active l'introspection et les guidelines dédiées aux entités Wolke ORM.",
+        "blitz-php/schild": "Active les guidelines dédiées à l'authentification et l'autorisation Schild."
+    },
+    "autoload": {
+        "psr-4": {
+            "BlitzPHP\\Lotse\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "BlitzPHP\\Lotse\\Spec\\": "spec/"
+        }
+    },
+    "scripts": {
+        "analyze": "phpstan analyse",
+        "ci": [
+            "Composer\\Config::disableProcessTimeout",
+            "@cs",
+            "@analyze",
+            "@test"
+        ],
+        "cs": "php-cs-fixer fix --ansi --verbose --dry-run --diff",
+        "cs:fix": "php-cs-fixer fix --ansi --verbose --diff",
+        "sa": "@analyze",
+        "style": "@cs:fix",
+        "test": "kahlan"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "phpstan/extension-installer": true
+        }
+    }
+}
