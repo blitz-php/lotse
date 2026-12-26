@@ -1,6 +1,6 @@
 # Events System (`BlitzPHP\Event\*`)
 
-BlitzPHP implements an event manager (`BlitzPHP\Event\EventManager`, service `'event'`, facade `BlitzPHP\Facades\Event`) with priorities, wildcard listeners (`EventManager::WILDCARD = '*'`), propagation control, and automatic listener discovery.
+BlitzPHP implements an event manager (`BlitzPHP\Event\EventManager`, global helper `event()`, service `'event'`, facade `BlitzPHP\Facades\Event`) with priorities, wildcard listeners (`EventManager::WILDCARD = '*'`), propagation control, and automatic listener discovery.
 
 ## Auto-Discovered Listeners (`Listeners/`)
 
@@ -50,11 +50,17 @@ use BlitzPHP\Event\Event;
 use BlitzPHP\Facades\Event as EventFacade;
 
 // String event with target and params
-service('event')->emit('order:paid', $order, ['amount' => 5000]);
-EventFacade::emit('order:paid', $order, ['amount' => 5000]);
+event('order:paid', $order, ['amount' => 5000]);
 
 // Or custom Event subclass
-EventFacade::emit(new OrderPaidEvent($order));
+event(new OrderPaidEvent($order));
+
+// Calling event() with no arguments returns the shared EventManager
+event()->on('order:paid', static fn (Event $e) => null);
+
+// Equivalents via service or facade
+service('event')->emit('order:paid', $order, ['amount' => 5000]);
+EventFacade::emit('order:paid', $order, ['amount' => 5000]);
 ```
 
 ## Built-in System Lifecycle Events

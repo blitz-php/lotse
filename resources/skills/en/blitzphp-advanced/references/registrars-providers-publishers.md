@@ -6,7 +6,7 @@
 
 Any `public static function {configGroup}(): array` is merged into `config('{configGroup}')` **before** `app/Config/{configGroup}.php` (so application config always wins):
 
-- `config(): array` — returns list of publishable config file names in `src/Config/` (discovered by `php klinge config:list` and `config:publish`).
+- `config(): array` — returns list of publishable config file names in `src/Config/` (discovered by `php klinge config:list`, `config:publish`, and `config:sync`).
 - `middlewares(): array` — merges `'aliases'`, `'groups'`, `'globals'`.
 - `routes(): array` — registers package routes (used by Schild).
 - `view(): array` — registers `ViewDecoratorInterface` classes (used by `blitzphp-vite`).

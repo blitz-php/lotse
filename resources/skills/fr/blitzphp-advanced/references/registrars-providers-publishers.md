@@ -6,7 +6,7 @@
 
 Chaque méthode `public static function {groupe}(): array` fusionne ses valeurs dans `config('{groupe}')` **avant** `app/Config/{groupe}.php` (l'application garde toujours la priorité) :
 
-- `config(): array` — liste les fichiers publiables de `src/Config/` (utilisés par `config:list` et `config:publish`).
+- `config(): array` — liste les fichiers publiables de `src/Config/` (utilisés par `config:list`, `config:publish` et `config:sync`).
 - `middlewares(): array` — fusionne `'aliases'`, `'groups'`, `'globals'`.
 - `routes(): array` — enregistre des routes (ex. Schild).
 - `view(): array` — enregistre des `ViewDecoratorInterface` (ex. `blitzphp-vite`).

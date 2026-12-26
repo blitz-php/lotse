@@ -2,14 +2,14 @@
 
 ## 1. Chargement & Surcharge des Helpers
 
-- Chargés automatiquement au démarrage : `common.php` et `kint.php` (`dd()`, `dump()`, `d()`, `trace()`).
+- Chargés automatiquement au démarrage : `common.php`, `services.php` et `kint.php` (`dd()`, `dump()`, `d()`, `trace()`).
 - Chargement à la demande : `helper('number')` ou `helper(['date', 'filesystem'])`, ou via `app/Config/autoload.php` `'helpers' => [...]`.
 - Helpers namespacés : `helper('Acme\Blog\blog')` (les fonctions déclarées restent globales).
 - **Ordre de résolution** (tous les fichiers correspondants sont chargés pour permettre la surcharge) : `app/Helpers/` -> `{namespace}/Helpers/` -> `SYST_PATH/Helpers/`.
 
-## 2. Globales toujours disponibles (`common.php`)
+## 2. Globales toujours disponibles (`common.php` & `services.php`)
 
-- **Cœur** : `env()`, `helper()`, `service()`, `single_service()`, `command()`, `config()`, `container()`, `controller()`, `model()`, `logger()`, `cache()`, `cookie()`, `request()`, `response()`, `session()`, `show404()`.
+- **Cœur** : `env()`, `helper()`, `service()`, `single_service()`, `command()`, `config()`, `container()`, `controller()`, `model()`, `event()`, `logger()`, `cache()`, `cookie()`, `request()`, `response()`, `session()`, `show404()`.
 - **Redirections & Sécurité** : `redirection()`, `redirect()`, `back()`, `link_to()`, `force_https()`, `esc()`, `h()`, `purify()`, `csrf_token()`, `csrf_field()`, `csrf_meta()`, `method_field()`.
 - **Environnement & Requête** : `environment()`, `on_dev()`, `on_prod()`, `on_test()`, `is_cli()`, `is_php()`, `is_windows()`, `is_https()`, `is_online()`, `is_ajax_request()`, `ip_address()`.
 - **Vues, i18n & Divers** : `view()`, `view_exist()`, `component()`, `__()`, `lang()`, `old()`, `timer()`, `collect()`, `value()`, `with()`, `tap()`, `last()`, `invade()`.

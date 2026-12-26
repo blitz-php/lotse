@@ -1,9 +1,9 @@
 # Events, PSR-16 Cache & HTTP Session
 
-## Events (`BlitzPHP\Event\*`, `EventListenerInterface`, `Event::emit`)
+## Events (`BlitzPHP\Event\*`, `event()`, `EventListenerInterface`, `Event::emit`)
 - Listeners in `{namespace}/Listeners/` implementing `BlitzPHP\Contracts\Event\EventListenerInterface` (`listen(EventManagerInterface $manager): void`) are auto-discovered at boot.
 - Priorities (`BlitzPHP\Contracts\Event\EventInterface`): `PRIORITY_LOW = -10`, `PRIORITY_NORMAL = 0`, `PRIORITY_HIGH = 10`. Wildcard listener key: `'*'`.
-- Emit via `service('event')->emit('order:paid', $order, ['amount' => 5000])` or `BlitzPHP\Facades\Event::emit(...)`.
+- Emit via `event('order:paid', $order, ['amount' => 5000])` (calling `event()` with no arguments returns the shared `EventManager`), `service('event')->emit(...)`, or `BlitzPHP\Facades\Event::emit(...)`.
 - Built-in lifecycle hooks: `app:init`, `pre_system`, `post_controller_constructor`, `post_system`.
 - Stop propagation with `$event->stopPropagation()` or returning `false`.
 

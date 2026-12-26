@@ -34,7 +34,7 @@ Alternatively, register modules statically in `composer.json` (`"MyApp\\Billing\
 ## Cross-Module Communication Rules
 
 1. **Services as the public API**: Module A should call `ModuleB\Services\OrderService` (resolved via `service()` or `container()`), not reach into Module B's internal `Models/` or raw tables directly.
-2. **Events for decoupled side effects**: Emit domain events via `service('event')->emit(...)` and register listeners in `Listeners/` or `Config/events.php`.
+2. **Events for decoupled side effects**: Emit domain events via `event(...)` (or `service('event')->emit(...)`) and register listeners in `Listeners/` or `Config/events.php`.
 3. **Scoped migrations**: Run or inspect a specific module's migrations with:
    ```bash
    php klinge migrate --namespace="MyApp\\Billing"

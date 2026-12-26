@@ -2,7 +2,7 @@
 
 ## Klinge CLI (`php klinge`)
 - Built-in generators: `make:controller`, `make:model`, `make:entity`, `make:observer`, `make:migration`, `make:validation`, `make:middleware`, `make:command`, `make:mail`, `make:component`, `make:scaffold`.
-- Inspection: `about`, `route:list`, `config:list`, `config:publish`, `publish`.
+- Inspection: `about`, `route:list`, `config:list`, `config:publish`, `config:sync`, `publish`.
 - Custom commands extend `BlitzPHP\Cli\Console\Command`:
   - Define `$group`, `$name`, `$description`, `$arguments`, `$options`, and `handle()`.
   - Set `protected bool $suppress = true;` to suppress Klinge header banners.

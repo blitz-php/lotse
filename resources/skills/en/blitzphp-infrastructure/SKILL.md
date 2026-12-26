@@ -1,6 +1,6 @@
 ---
 name: blitzphp-infrastructure
-description: Core BlitzPHP infrastructure subsystems — PSR-14-style Events (EventListenerInterface, Event::emit), File Storage (Flysystem Storage facade, S3/FTP/SFTP, UploadedFile), Email (Mail, Mailable::envoi, PHPMailer/Symfony), PSR-16 Cache, HTTP Session (flash/temp/close), Monolog Logging, Exceptions & Whoops handlers, and Content Negotiation. Activates on mentions of "Event", "Listener", "Storage", "UploadedFile", "Mail", "Mailable", "envoi", "Cache", "Session", "Log", "Exception", or "negotiate".
+description: Core BlitzPHP infrastructure subsystems — PSR-14-style Events (event(), EventListenerInterface, Event::emit), File Storage (Flysystem Storage facade, S3/FTP/SFTP, UploadedFile), Email (Mail, Mailable::envoi, PHPMailer/Symfony), PSR-16 Cache, HTTP Session (flash/temp/close), Monolog Logging, Exceptions & Whoops handlers, and Content Negotiation. Activates on mentions of "Event", "Listener", "Storage", "UploadedFile", "Mail", "Mailable", "envoi", "Cache", "Session", "Log", "Exception", or "negotiate".
 version: 2.0.0
 ---
 
@@ -36,8 +36,8 @@ This skill covers the eight core runtime subsystems built into `blitz-php/framew
 
 ```php
 // 1. Events
-service('event')->emit('order.paid', $order, ['amount' => 5000]);
-\BlitzPHP\Facades\Event::on('order.paid', static function (\BlitzPHP\Event\Event $event): void {
+event('order.paid', $order, ['amount' => 5000]);
+event()->on('order.paid', static function (\BlitzPHP\Event\Event $event): void {
     $order = $event->getTarget();
 }, \BlitzPHP\Contracts\Event\EventInterface::PRIORITY_HIGH);
 

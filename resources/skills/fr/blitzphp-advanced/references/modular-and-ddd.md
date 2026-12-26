@@ -33,7 +33,7 @@ Il est également possible de déclarer les modules statiquement dans `composer.
 ## Règles de communication inter-modules
 
 1. **Services comme façade publique** : un module A appelle `ModuleB\Services\OrderService` (via `service()` ou `container()`), jamais directement les modèles internes ou tables privées du module B.
-2. **Événements pour le découplage** : émettez des événements métier via `service('event')->emit(...)` et placez les listeners dans `Listeners/`.
+2. **Événements pour le découplage** : émettez des événements métier via `event(...)` (ou `service('event')->emit(...)`) et placez les listeners dans `Listeners/`.
 3. **Migrations ciblées** :
    ```bash
    php klinge migrate --namespace="MyApp\\Billing"

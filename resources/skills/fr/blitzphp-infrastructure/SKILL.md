@@ -1,6 +1,6 @@
 ---
 name: blitzphp-infrastructure
-description: Sous-systèmes d'infrastructure cœur BlitzPHP — Événements (EventListenerInterface, Event::emit), Stockage de fichiers (Facade Storage / Flysystem, S3/FTP/SFTP, UploadedFile), Envoi d'emails (Mail, Mailable::envoi, PHPMailer/Symfony), Cache PSR-16, Session HTTP (flash/temp/close), Journalisation Monolog, Exceptions & Whoops, et Négociation de contenu. S'active sur "Event", "Listener", "Storage", "UploadedFile", "Mail", "Mailable", "envoi", "Cache", "Session", "Log", "Exception" ou "negotiate".
+description: Sous-systèmes d'infrastructure cœur BlitzPHP — Événements (event(), EventListenerInterface, Event::emit), Stockage de fichiers (Facade Storage / Flysystem, S3/FTP/SFTP, UploadedFile), Envoi d'emails (Mail, Mailable::envoi, PHPMailer/Symfony), Cache PSR-16, Session HTTP (flash/temp/close), Journalisation Monolog, Exceptions & Whoops, et Négociation de contenu. S'active sur "Event", "Listener", "Storage", "UploadedFile", "Mail", "Mailable", "envoi", "Cache", "Session", "Log", "Exception" ou "negotiate".
 version: 2.0.0
 ---
 
@@ -36,8 +36,8 @@ Ce skill couvre les huit sous-systèmes cœur intégrés à `blitz-php/framework
 
 ```php
 // 1. Événements
-service('event')->emit('order.paid', $order, ['amount' => 5000]);
-\BlitzPHP\Facades\Event::on('order.paid', static function (\BlitzPHP\Event\Event $event): void {
+event('order.paid', $order, ['amount' => 5000]);
+event()->on('order.paid', static function (\BlitzPHP\Event\Event $event): void {
     $order = $event->getTarget();
 }, \BlitzPHP\Contracts\Event\EventInterface::PRIORITY_HIGH);
 

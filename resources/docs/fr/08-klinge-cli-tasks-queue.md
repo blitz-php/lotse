@@ -2,7 +2,7 @@
 
 ## CLI Klinge (`php klinge`)
 - Générateurs : `make:controller`, `make:model`, `make:entity`, `make:observer`, `make:migration`, `make:validation`, `make:middleware`, `make:command`, `make:mail`, `make:component`, `make:scaffold`.
-- Inspection : `about`, `route:list`, `config:list`, `config:publish`, `publish`.
+- Inspection : `about`, `route:list`, `config:list`, `config:publish`, `config:sync`, `publish`.
 - Les commandes personnalisées étendent `BlitzPHP\Cli\Console\Command` (`$group`, `$name`, `$description`, `$arguments`, `$options`, `handle()`). Définissez `protected bool $suppress = true;` pour masquer l'en-tête.
 
 ## Planificateur de tâches (`blitz-php/tasks`)
