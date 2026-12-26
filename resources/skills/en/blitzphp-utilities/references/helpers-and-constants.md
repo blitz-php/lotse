@@ -2,14 +2,14 @@
 
 ## 1. Loading & Overriding Helpers
 
-- Always auto-loaded at boot: `common.php` and `kint.php` (`dd()`, `dump()`, `d()`, `trace()`).
+- Always auto-loaded at boot: `common.php`, `services.php`, and `kint.php` (`dd()`, `dump()`, `d()`, `trace()`).
 - Load on demand: `helper('number')` or `helper(['date', 'filesystem'])`, or list in `app/Config/autoload.php` `'helpers' => [...]`.
 - Namespaced helpers: `helper('Acme\Blog\blog')` (functions inside are still global).
 - **Load order** (all matching files load so app overrides system): `app/Helpers/` -> `{namespace}/Helpers/` -> `SYST_PATH/Helpers/`.
 
-## 2. Always-Available Globals (`common.php`)
+## 2. Always-Available Globals (`common.php` & `services.php`)
 
-- **Core**: `env()`, `helper()`, `service()`, `single_service()`, `command()`, `config()`, `container()`, `controller()`, `model()`, `logger()`, `cache()`, `cookie()`, `request()`, `response()`, `session()`, `show404()`.
+- **Core**: `env()`, `helper()`, `service()`, `single_service()`, `command()`, `config()`, `container()`, `controller()`, `model()`, `event()`, `logger()`, `cache()`, `cookie()`, `request()`, `response()`, `session()`, `show404()`.
 - **Redirects & Security**: `redirection()`, `redirect()`, `back()`, `link_to()`, `force_https()`, `esc()`, `h()`, `purify()`, `csrf_token()`, `csrf_field()`, `csrf_meta()`, `method_field()`.
 - **Environment & Request**: `environment()`, `on_dev()`, `on_prod()`, `on_test()`, `is_cli()`, `is_php()`, `is_windows()`, `is_https()`, `is_online()`, `is_ajax_request()`, `ip_address()`.
 - **Views, i18n & Misc**: `view()`, `view_exist()`, `component()`, `__()`, `lang()`, `old()`, `timer()`, `collect()`, `value()`, `with()`, `tap()`, `last()`, `invade()`.

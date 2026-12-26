@@ -39,6 +39,8 @@ php klinge about                # Environment, cache & drivers summary
 php klinge route:list           # Registered routes table
 php klinge config:list          # Published vs package configs
 php klinge config:publish       # Publish package configs to app/Config/
+php klinge config:sync --list   # Check new keys in published configs
+php klinge config:sync <name>   # Sync missing top-level keys into app/Config/<name>.php
 php klinge publish              # Run package Publisher classes
 
 php klinge make:controller UsersController

@@ -1,6 +1,6 @@
 ## Infrastructure, Sécurité & Utilitaires
 
-- **Événements** : placez les écouteurs dans `Listeners/` en implémentant `BlitzPHP\Contracts\Event\EventListenerInterface` (`listen(EventManagerInterface $manager): void`) ; déclenchez via `service('event')->emit(...)` ou `BlitzPHP\Facades\Event::emit(...)`.
+- **Événements** : placez les écouteurs dans `Listeners/` en implémentant `BlitzPHP\Contracts\Event\EventListenerInterface` (`listen(EventManagerInterface $manager): void`) ; déclenchez via `event(...)`, `service('event')->emit(...)` ou `BlitzPHP\Facades\Event::emit(...)`.
 - **Stockage & Uploads** : utilisez `BlitzPHP\Facades\Storage` (`app/Config/filesystems.php`, `php klinge storage:link`). Enregistrez les uploads avec `$file->store('dossier', 'public')` ou `$file->hashName()` + `$file->extension()` — jamais `$file->getClientFilename()` / `clientExtension()`.
 - **Email (`Mail` / `Mailable`)** : générez avec `php klinge make:mail`, envoyez via `service('mail')->envoi(new MonMailable(...))`. En boucle, utilisez `Mail::bulk()` ou `$mail->clear()` car `to()` cumule les destinataires.
 - **Cache & Session** : `Cache::deleteMatching()` ne supporte que `'file'` et `'redis'` ; `Cache::clear()` ignore `'prefix'`. Appelez `session()->close()` avant les traitements longs pour libérer le verrou AJAX.

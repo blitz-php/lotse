@@ -38,6 +38,8 @@ php klinge about                # Résumé environnement, cache & pilotes
 php klinge route:list           # Tableau des routes enregistrées
 php klinge config:list          # Configurations publiées vs packages
 php klinge config:publish       # Publier la config d'un package dans app/Config/
+php klinge config:sync --list   # Vérifier les nouvelles clés des configs publiées
+php klinge config:sync <name>   # Synchroniser les clés manquantes dans app/Config/<name>.php
 php klinge publish              # Exécuter les Publishers d'un package
 
 php klinge make:controller UsersController

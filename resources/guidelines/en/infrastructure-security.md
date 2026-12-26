@@ -1,6 +1,6 @@
 ## Infrastructure, Security & Utilities
 
-- **Events**: Put listeners in `Listeners/` implementing `BlitzPHP\Contracts\Event\EventListenerInterface` (`listen(EventManagerInterface $manager): void`) for auto-discovery; emit via `service('event')->emit(...)` or `BlitzPHP\Facades\Event::emit(...)`.
+- **Events**: Put listeners in `Listeners/` implementing `BlitzPHP\Contracts\Event\EventListenerInterface` (`listen(EventManagerInterface $manager): void`) for auto-discovery; emit via `event(...)`, `service('event')->emit(...)`, or `BlitzPHP\Facades\Event::emit(...)`.
 - **Storage & Uploads**: Use `BlitzPHP\Facades\Storage` (`app/Config/filesystems.php`, `php klinge storage:link`). Store uploads via `$file->store('folder', 'public')` or `$file->hashName()` + `$file->extension()` — never trust `$file->getClientFilename()` or `clientExtension()`.
 - **Email (`Mail` / `Mailable`)**: Generate with `php klinge make:mail`, send with `service('mail')->envoi(new MyMailable(...))`. In loops, use `Mail::bulk()` or `$mail->clear()` because `to()` appends recipients.
 - **Cache & Session**: `Cache::deleteMatching()` only supports `'file'` and `'redis'`; `Cache::clear()` ignores `'prefix'`. Call `session()->close()` before long requests to avoid locking concurrent AJAX calls.
